@@ -75,8 +75,8 @@ any networked command are opt-in and must not become normal PR checks until meas
 - The coordinating session owns orchestration, decisions, and architecture: card selection,
   methodology judgment, contract design, and final merge judgment stay with it.
 - Delegate bounded implementation to `dll-implementer`, fresh-context adversarial review to
-  `dll-reviewer` (both Opus 5 high, pinned in `.claude/agents/`), and mechanical sweeps to
-  `dll-mechanic` (Sonnet 4.6 high). Never route repo work to Haiku.
+  `dll-reviewer` (both Opus 5.5 high, pinned in `.claude/agents/`), and mechanical sweeps to
+  `dll-mechanic` (Opus 5.5 medium). Never route repo work to Haiku.
 - One writer per checkout; parallel writers require separate coordinator-owned worktrees and
   non-overlapping paths. Subagents can move HEAD — pin git state in prompts, re-verify after each.
 - `bypassPermissions` lives only in gitignored `.claude/settings.local.json`, never committed.

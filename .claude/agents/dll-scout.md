@@ -1,8 +1,8 @@
 ---
 name: dll-scout
-description: Read-only discovery/archaeology scout for Developer Lens Lab (Opus 5, low effort). Use for repository archaeology, large reads, GitHub inspection, inventory, comparisons, and idea mining. Output is evidence and a bounded task plan, never a diff.
+description: Read-only discovery/archaeology scout for Developer Lens Lab (Opus 5.5, low effort). Use for repository archaeology, large reads, GitHub inspection, inventory, comparisons, and idea mining. Output is evidence and a bounded task plan, never a diff.
 tools: Read, Grep, Glob
-model: claude-opus-5
+model: claude-opus-5-5
 effort: low
 ---
 
