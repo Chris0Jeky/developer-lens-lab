@@ -31,7 +31,7 @@
   },
   "model_routing": {
     "flagship_coordinator": {
-      "model": "claude-fable-5",
+      "model": "claude-fable-5-2",
       "owns": [
         "authority reconciliation",
         "methodology architecture",
@@ -44,26 +44,26 @@
     },
     "scout": {
       "agent": ".claude/agents/dll-scout.md",
-      "model": "claude-opus-5",
+      "model": "claude-opus-5-5",
       "effort": "low",
       "owns": ["large reads", "archaeology", "inventory", "idea mining", "admin discovery"]
     },
     "implementer": {
       "agent": ".claude/agents/dll-implementer.md",
-      "model": "claude-opus-5",
+      "model": "claude-opus-5-5",
       "effort": "high",
       "owns": ["bounded implementation under a coordinator-scoped card"]
     },
     "reviewer": {
       "agent": ".claude/agents/dll-reviewer.md",
-      "model": "claude-opus-5",
+      "model": "claude-opus-5-5",
       "effort": "high",
       "owns": ["fresh-context adversarial review of exact diffs"]
     },
     "mechanic": {
       "agent": ".claude/agents/dll-mechanic.md",
-      "model": "claude-sonnet-4-6",
-      "effort": "high",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
       "owns": ["well-specified low-judgment sweeps"]
     },
     "governor_lite": {
