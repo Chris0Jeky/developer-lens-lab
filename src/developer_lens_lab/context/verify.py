@@ -460,6 +460,10 @@ GOVERNOR_REQUIRED_FOCUS = (
     ("community", 2),
     ("realdata_standalone", 0),
 )
+# The only model ids exempt from model_routing.prohibited_models (owner decision 2026-12-19).
+GOVERNOR_PROHIBITED_MODEL_EXCEPTIONS = ("claude-haiku-5-5",)
+# An exception covers quick mechanical work and searches only, so it holds on these paths alone.
+GOVERNOR_EXCEPTION_PATHS = ("model_routing.mechanic.model", "model_routing.scout.model")
 GOVERNOR_PIN_ROLES = ("scout", "implementer", "reviewer", "mechanic")
 # Lane statuses are hardcoded until LAB-ACT-01 replaces them with executable activation state.
 # Until then this is the only thing stopping a non-synthetic lane from being flipped open by an
@@ -769,10 +773,23 @@ def verify_governor(root: Path) -> list[str]:
     )
     if "haiku" not in prohibited:
         failures.append('governor.json model_routing.prohibited_models must include "haiku"')
+    exceptions_raw = routing.get("prohibited_model_exceptions", [])
+    exceptions = cast(list[object], exceptions_raw) if isinstance(exceptions_raw, list) else None
+    if exceptions is None or any(
+        item not in GOVERNOR_PROHIBITED_MODEL_EXCEPTIONS for item in exceptions
+    ):
+        failures.append(
+            "governor.json model_routing.prohibited_model_exceptions must be a list drawn from "
+            f"{list(GOVERNOR_PROHIBITED_MODEL_EXCEPTIONS)}"
+        )
+        exceptions = []
     # Listing a prohibition is not enforcing it: a routed model id that carries a prohibited token
     # (e.g. "claude-haiku-4-5" against "haiku") must fail, or the list is prose. Case-insensitive
-    # substring, because model ids embed the family name rather than equalling it.
+    # substring, because model ids embed the family name rather than equalling it. An exception is
+    # an exact id, so the bare family alias and every other version stay prohibited.
     for role, routed_model in _routed_models(routing):
+        if role in GOVERNOR_EXCEPTION_PATHS and routed_model in exceptions:
+            continue
         for token in prohibited:
             if token.lower() in routed_model.lower():
                 failures.append(

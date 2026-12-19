@@ -630,6 +630,61 @@ def test_governor_prohibited_token_match_is_case_insensitive(tmp_path: Path) -> 
     assert any("prohibited model token" in failure for failure in verify_governor(tmp_path))
 
 
+def test_governor_haiku_exception_is_the_exact_id_only(tmp_path: Path) -> None:
+    agent_rel = ".claude/agents/dll-mechanic.md"
+    for model, allowed in (
+        ("claude-haiku-5-5", True),
+        ("claude-haiku-5-5-20261201", False),
+        ("Claude-Haiku-5-5", False),
+        ("claude-haiku-4-5", False),
+        ("claude-3-5-haiku-20241022", False),
+        ("haiku", False),
+    ):
+        _write_agent(tmp_path, agent_rel, model)
+        payload = _load_governor()
+        payload["model_routing"]["mechanic"] = {"agent": agent_rel, "model": model}
+        _write_governor(tmp_path, payload)
+        prohibited = any("prohibited model token" in f for f in verify_governor(tmp_path))
+        assert prohibited is not allowed, model
+
+
+def test_governor_haiku_exception_covers_only_mechanic_and_scout(tmp_path: Path) -> None:
+    model = "claude-haiku-5-5"
+    for role, key, value, allowed in (
+        ("mechanic", "model", model, True),
+        ("scout", "model", model, True),
+        ("implementer", "model", model, False),
+        ("reviewer", "model", model, False),
+        ("flagship_coordinator", "model", model, False),
+        ("governor_lite", "models", [model], False),
+        ("codex_delegation", "nested", {"model": model}, False),
+    ):
+        payload = _load_governor()
+        payload["model_routing"][role][key] = value
+        _write_governor(tmp_path, payload)
+        prohibited = any("prohibited model token" in f for f in verify_governor(tmp_path))
+        assert prohibited is not allowed, role
+
+
+def test_governor_empty_exception_list_bans_haiku_5_5_again(tmp_path: Path) -> None:
+    payload = _load_governor()
+    payload["model_routing"]["prohibited_model_exceptions"] = []
+    payload["model_routing"]["mechanic"]["model"] = "claude-haiku-5-5"
+    _write_governor(tmp_path, payload)
+    assert any("prohibited model token 'haiku'" in f for f in verify_governor(tmp_path))
+
+
+def test_governor_exceptions_cannot_readmit_another_model(tmp_path: Path) -> None:
+    for exceptions in (["claude-haiku-4-5"], ["haiku"], "claude-haiku-5-5"):
+        payload = _load_governor()
+        payload["model_routing"]["prohibited_model_exceptions"] = exceptions
+        payload["model_routing"]["governor_lite"]["models"] = ["claude-haiku-4-5"]
+        _write_governor(tmp_path, payload)
+        failures = verify_governor(tmp_path)
+        assert any("prohibited_model_exceptions must be a list" in f for f in failures)
+        assert any("prohibited model token 'haiku'" in f for f in failures)
+
+
 def test_governor_nested_codex_routing_accepts_valid_models(tmp_path: Path) -> None:
     payload = _load_governor()
     payload["model_routing"]["codex_delegation"]["nested"] = {

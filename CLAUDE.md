@@ -76,7 +76,7 @@ any networked command are opt-in and must not become normal PR checks until meas
   methodology judgment, contract design, and final merge judgment stay with it.
 - Delegate bounded implementation to `dll-implementer`, fresh-context adversarial review to
   `dll-reviewer` (both Opus 5.5 high, pinned in `.claude/agents/`), and mechanical sweeps to
-  `dll-mechanic` (Opus 5.5 medium). Never route repo work to Haiku.
+  `dll-mechanic` (Opus 5.5 medium). Haiku 5.5: quick mechanical work, searches; never 4.5 or older.
 - One writer per checkout; parallel writers require separate coordinator-owned worktrees and
   non-overlapping paths. Subagents can move HEAD — pin git state in prompts, re-verify after each.
 - `bypassPermissions` lives only in gitignored `.claude/settings.local.json`, never committed.

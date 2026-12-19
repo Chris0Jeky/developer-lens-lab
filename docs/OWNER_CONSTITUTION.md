@@ -90,6 +90,12 @@ Terra/Sol children are for genuinely judgment-heavy investigation or review, or 
 an already-approved L3 design. Authority, methodology, cross-repo contracts, and final decisions
 remain coordinator-owned.
 
+## Haiku 5.5 allowed (2026-12-19)
+
+Owner decision 2026-12-19, in the owner's words: "likely outdated: Haiku 5.5 is good. remove the
+ban (haiku 4.5 was terrible)". Haiku 5.5, pinned as `claude-haiku-5-5`, may take quick mechanical
+work and searches, one per independent job. Haiku 4.5 and older stay excluded.
+
 ## Remaining owner-only actions
 
 Legal review of AGPL/CLA strategy; supplying real-data scopes and credentials when a task needs
