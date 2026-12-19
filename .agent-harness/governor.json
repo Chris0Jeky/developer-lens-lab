@@ -85,7 +85,8 @@
         "owns": ["authority", "methodology", "cross-repo contracts", "final decisions"]
       }
     },
-    "prohibited_models": ["haiku"]
+    "prohibited_models": ["haiku"],
+    "prohibited_model_exceptions": ["claude-haiku-5-5"]
   },
   "risk_classes": {
     "L0": "observation: read state, inspect CI, inventory, compare, report; any capable model; no writes",
