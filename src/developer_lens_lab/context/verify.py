@@ -462,6 +462,8 @@ GOVERNOR_REQUIRED_FOCUS = (
 )
 # The only model ids exempt from model_routing.prohibited_models (owner decision 2026-12-19).
 GOVERNOR_PROHIBITED_MODEL_EXCEPTIONS = ("claude-haiku-5-5",)
+# An exception covers quick mechanical work and searches only, so it holds on these paths alone.
+GOVERNOR_EXCEPTION_PATHS = ("model_routing.mechanic.model", "model_routing.scout.model")
 GOVERNOR_PIN_ROLES = ("scout", "implementer", "reviewer", "mechanic")
 # Lane statuses are hardcoded until LAB-ACT-01 replaces them with executable activation state.
 # Until then this is the only thing stopping a non-synthetic lane from being flipped open by an
@@ -786,7 +788,7 @@ def verify_governor(root: Path) -> list[str]:
     # substring, because model ids embed the family name rather than equalling it. An exception is
     # an exact id, so the bare family alias and every other version stay prohibited.
     for role, routed_model in _routed_models(routing):
-        if routed_model in exceptions:
+        if role in GOVERNOR_EXCEPTION_PATHS and routed_model in exceptions:
             continue
         for token in prohibited:
             if token.lower() in routed_model.lower():
