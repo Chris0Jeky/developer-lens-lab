@@ -1,6 +1,6 @@
-# The Lab refuses the research packs the product refuses: developer-lens issue 182
+# Five research pack rules now match the product: developer-lens issue 182
 
-The Lab's `ResearchPack` reader accepted packs that the product's validator rejects. It now rejects:
+The Lab's `ResearchPack` model accepted packs that the product's validator rejects. It now rejects:
 
 - a C1 window whose start or end is not the Monday that opens an ISO week;
 - a C1 window that starts more than 36 months before `generated_at`;
@@ -16,6 +16,9 @@ The last window rule covers C1 only. Issue 182 asked for every pack, but WB-C1's
 an invented timeline past its logical run date, and Method Trial v1 is frozen.
 
 Not changed: the vendored producer schema and fixture, `consumer.schema.json`, `wbc1/` and
-`release-assets`. Still open in issue 182: the `feature_id` version suffix, matching `value_kind` to
+`release-assets`. `dllab pack validate` still accepts C0 packs only.
+
+The Lab does not yet refuse every name the product refuses. It accepts the feature IDs
+`DL.REPO.HEALTH.SCORE.v1` and `DL.developerOutput.v1`, and the unit code `developer`. Also still open in issue 182: the `feature_id` version suffix, matching `value_kind` to
 `unit_code`, limiting `observed` to raw facts, closed reason codes, and uppercase name variants.
 Reverting this change makes the Lab accept those packs again.
