@@ -21,7 +21,7 @@ from developer_lens_lab.validation import (
     validate_research_pack,
 )
 
-from .factories import evaluation_bundle, research_pack
+from .factories import evaluation_bundle, research_pack, stored_coverage
 
 
 def _repository_week_parquet() -> bytes:
@@ -50,12 +50,14 @@ def test_pack_artifact_validation_and_profile_preserve_states(tmp_path: Path) ->
         "artifact": reference.model_dump(mode="json"),
         "reason_code": None,
     }
-    pack = ResearchPack.model_validate_json(json.dumps(research_pack(descriptor)))
+    pack = ResearchPack.model_validate_json(
+        json.dumps(research_pack(descriptor, coverage=stored_coverage(store)))
+    )
 
     validate_pack_artifacts(pack, store)
     profile = profile_research_pack(pack)
-    assert profile["relations"] == {"intentionally_omitted": 6, "present": 1}
-    assert profile["present_rows"] == 1
+    assert profile["relations"] == {"intentionally_omitted": 5, "present": 2}
+    assert profile["present_rows"] == 2
 
 
 def test_manifest_path_filter_and_read_only_cli(tmp_path: Path) -> None:
@@ -167,7 +169,9 @@ def test_cli_sanitizes_unknown_input_and_malformed_parquet(tmp_path: Path) -> No
         "reason_code": None,
     }
     malformed_manifest = tmp_path / "malformed.json"
-    malformed_manifest.write_text(json.dumps(research_pack(descriptor)), encoding="utf-8")
+    malformed_manifest.write_text(
+        json.dumps(research_pack(descriptor, coverage=stored_coverage(store))), encoding="utf-8"
+    )
     malformed = CliRunner().invoke(
         app,
         ["pack", "validate", str(malformed_manifest), "--artifact-root", str(store_root)],

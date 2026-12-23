@@ -16,7 +16,7 @@ from developer_lens_lab.contracts import ResearchPack
 from developer_lens_lab.contracts.research_pack import RELATION_SCHEMA_IDS
 from developer_lens_lab.validation import ManifestError, validate_pack_artifacts
 
-from .factories import research_pack
+from .factories import research_pack, stored_coverage
 
 RELATION_COLUMNS: dict[str, dict[str, list[object]]] = {
     "coverage": {
@@ -60,7 +60,7 @@ def _validate_table(tmp_path: Path, relation: str, table: Any) -> None:
     pq.write_table(table, sink)
     store = ArtifactStore(tmp_path / ".dllab")
     reference = store.put_bytes("pack_demo", sink.getvalue().to_pybytes(), "application/x-parquet")
-    raw = research_pack()
+    raw = research_pack(coverage=stored_coverage(store))
     raw["relations"][relation] = {
         "state": "present",
         "schema_id": RELATION_SCHEMA_IDS[relation],

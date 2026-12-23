@@ -116,6 +116,21 @@ InterpretationCode = Literal["NOT_PERSON_MEASURE", "NOT_PRODUCTIVITY", "NOT_EFFO
 REQUIRED_NO_PERSON_INTERPRETATION = "NOT_PERSON_MEASURE"
 
 
+def _instant(value: str) -> datetime:
+    return datetime.fromisoformat(value.removesuffix("Z") + "+00:00")
+
+
+def _is_iso_week_start(value: str) -> bool:
+    return value.endswith("T00:00:00Z") and _instant(value).weekday() == 0
+
+
+def _three_years_before(value: datetime) -> datetime:
+    """36 calendar months earlier; 29 February becomes 1 March, as in the producer."""
+    if value.month == 2 and value.day == 29:
+        return value.replace(year=value.year - 3, month=3, day=1)
+    return value.replace(year=value.year - 3)
+
+
 class ResearchPackProvenance(StrictModel):
     product_commit: CommitSha
     contract_sha256: Sha256
@@ -173,6 +188,8 @@ class RelationDescriptor(StrictModel):
                 )
             if self.artifact is not None and self.artifact.media_type != "application/x-parquet":
                 raise ValueError("present relation artifact must use Parquet")
+            if self.artifact is not None and self.artifact.size_bytes == 0:
+                raise ValueError("present relation artifact must not be empty")
         elif any(value is not None for value in values) or self.reason_code is None:
             raise ValueError(
                 "non-present relation requires reason_code and no schema, count, or artifact"
@@ -254,16 +271,27 @@ class ResearchPack(StrictModel):
 
     @model_validator(mode="after")
     def unique_features(self) -> Self:
-        if self.classification == "C1":
-            generated_at = datetime.fromisoformat(self.generated_at.removesuffix("Z") + "+00:00")
-            if (
-                generated_at.weekday() != 0
-                or generated_at.hour != 0
-                or generated_at.minute != 0
-                or generated_at.second != 0
-                or generated_at.microsecond != 0
-            ):
-                raise ValueError("C1 generated_at must be the UTC Monday start of an ISO week")
+        generated_at = _instant(self.generated_at)
+        if self.classification == "C1" and not _is_iso_week_start(self.generated_at):
+            raise ValueError("C1 generated_at must be the UTC Monday start of an ISO week")
+        availability = self.temporal_availability
+        for name, item in (
+            ("event", availability.event),
+            ("collection", availability.collection),
+            ("feature", availability.feature),
+        ):
+            window = item.window
+            if self.classification != "C1" or window is None:
+                continue
+            if not (_is_iso_week_start(window.start) and _is_iso_week_start(window.end)):
+                raise ValueError(f"C1 {name} window must use UTC Monday starts of ISO weeks")
+            if _instant(window.end) > generated_at:
+                raise ValueError("C1 availability windows may not end after generated_at")
+            if _instant(window.start) < _three_years_before(generated_at):
+                raise ValueError(
+                    "C1 availability windows may not begin more than 36 UTC calendar months"
+                    " before generated_at"
+                )
         feature_ids = [feature.feature_id for feature in self.feature_registry]
         if len(feature_ids) != len(set(feature_ids)):
             raise ValueError("feature_registry contains duplicate feature_id values")
@@ -276,6 +304,11 @@ class ResearchPack(StrictModel):
             ("collection_probe", self.relations.collection_probe),
             ("system_event", self.relations.system_event),
         )
+        coverage = self.relations.coverage
+        if not coverage.row_count and any(item.row_count for _, item in relation_items):
+            raise ValueError(
+                "nonempty analytical relations require a nonempty present coverage relation"
+            )
         present_digests: list[str] = []
         for relation_name, descriptor in relation_items:
             if descriptor.state != "present":
