@@ -21,8 +21,9 @@ Not changed: the vendored producer schema and fixture, `consumer.schema.json`, `
 Since the second change on the same day, the Lab also refuses every feature ID and unit code the product
 refuses, for example `DL.REPO.HEALTH.SCORE.v1`, `DL.developerOutput.v1` and the unit code `developer`.
 The list is in `contracts/refused_names.py`, and a test compares it with the pattern in the vendored
-product schema. The Lab's own `consumer.schema.json` still carries the shorter list.
+product schema. The Lab's own `consumer.schema.json` is unchanged: it has a shorter list for feature IDs
+and none for unit codes, so only the runtime model refuses every name.
 
 Also still open in issue 182: the `feature_id` version suffix, matching `value_kind` to `unit_code`,
-limiting `observed` to raw facts, closed reason codes, and uppercase name variants. Reverting this
-change makes the Lab accept the five kinds of pack above again.
+limiting `observed` to raw facts, closed reason codes, and uppercase name variants. Reverting the
+first change makes the Lab accept the five kinds of pack above again; reverting the second, the names.

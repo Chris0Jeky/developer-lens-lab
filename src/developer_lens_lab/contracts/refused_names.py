@@ -1,7 +1,7 @@
 """The names the product refuses in a research pack, ported from its `shared/researchPack.ts`.
 
-A test compares FEATURE_CODE_PATTERN with the pattern in the vendored product schema, so the two
-lists cannot drift apart unnoticed.
+A test compares FEATURE_CODE_PATTERN with the pattern in the vendored product schema, so a change in
+the product shows up here when that schema is next synced.
 """
 
 from __future__ import annotations
