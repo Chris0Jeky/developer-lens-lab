@@ -1,6 +1,12 @@
+# pyright: reportUnknownArgumentType=false, reportUnknownMemberType=false, reportUnknownVariableType=false
 from __future__ import annotations
 
 from typing import Any
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from developer_lens_lab.artifacts import ArtifactStore
 
 SHA_A = "sha256:" + "a" * 64
 SHA_B = "sha256:" + "b" * 64
@@ -18,6 +24,33 @@ def artifact(digest: str = SHA_A, size: int = 12) -> dict[str, object]:
     return {"sha256": digest, "size_bytes": size, "media_type": "application/x-parquet"}
 
 
+def stored_coverage(store: ArtifactStore, scope: str = "pack_demo") -> dict[str, object]:
+    """One invented coverage row, which a pack needs before any other relation may have rows."""
+    sink = pa.BufferOutputStream()
+    pq.write_table(
+        pa.table(
+            {
+                "coverage_id": ["coverage_a"],
+                "capability_code": ["invented.wbc1"],
+                "status": ["present"],
+                "observed_units": [1],
+                "expected_units": [1],
+                "window_start": ["2025-01-06T00:00:00Z"],
+                "window_end": ["2025-01-13T00:00:00Z"],
+            }
+        ),
+        sink,
+    )
+    reference = store.put_bytes(scope, sink.getvalue().to_pybytes(), "application/x-parquet")
+    return {
+        "state": "present",
+        "schema_id": "developer-lens.coverage.v1",
+        "row_count": 1,
+        "artifact": reference.model_dump(mode="json"),
+        "reason_code": None,
+    }
+
+
 def unavailable_relation(reason: str = "NOT_IN_FIXTURE") -> dict[str, object]:
     return {
         "state": "intentionally_omitted",
@@ -31,6 +64,7 @@ def unavailable_relation(reason: str = "NOT_IN_FIXTURE") -> dict[str, object]:
 def research_pack(
     repository_week: dict[str, Any] | None = None,
     *,
+    coverage: dict[str, Any] | None = None,
     classification: str = "C0",
     generated_at: str = "2026-08-06T12:00:00Z",
 ) -> dict[str, Any]:
@@ -51,7 +85,7 @@ def research_pack(
             for name in ("event", "collection", "feature")
         },
         "relations": {
-            "coverage": unavailable_relation(),
+            "coverage": coverage or unavailable_relation(),
             "repository_week": relation,
             "pr_episode": unavailable_relation(),
             "ci_attempt": unavailable_relation(),

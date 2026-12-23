@@ -13,7 +13,7 @@ from typer.testing import CliRunner
 from developer_lens_lab.artifacts import ArtifactStore, canonical_json_bytes
 from developer_lens_lab.cli import app
 
-from .factories import research_pack
+from .factories import research_pack, stored_coverage
 
 PACK_ID = "pack_demo"
 RUN_SCOPE = "run_owned_scope"
@@ -42,7 +42,9 @@ def _stored_pack(tmp_path: Path, scope: str = RUN_SCOPE) -> tuple[Path, Path, Pa
         "reason_code": None,
     }
     manifest = tmp_path / "pack.json"
-    manifest.write_bytes(canonical_json_bytes(research_pack(descriptor)))
+    manifest.write_bytes(
+        canonical_json_bytes(research_pack(descriptor, coverage=stored_coverage(store, scope)))
+    )
     digest = reference.sha256.removeprefix("sha256:")
     object_path = store.scope_root(scope) / "objects" / digest[:2] / digest
     return manifest, artifact_root, object_path

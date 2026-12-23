@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from copy import deepcopy
 from pathlib import Path
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -95,6 +97,7 @@ def test_research_pack_rejects_unknown_fields_and_non_z_timestamps() -> None:
         },
         "reason_code": None,
     }
+    integral_json_numbers["relations"]["coverage"] = _present("developer-lens.coverage.v1", "c")
     parsed = ResearchPack.model_validate_json(json.dumps(integral_json_numbers))
     assert parsed.relations.repository_week.row_count == 1
 
@@ -232,3 +235,79 @@ def test_failed_leakage_and_shared_model_ids_block_benchmarked_decision() -> Non
     shared_id["candidate_results"]["model_id"] = "model_baseline"
     with pytest.raises(ValidationError, match="model_id values must differ"):
         EvaluationBundle.model_validate_json(json.dumps(shared_id))
+
+
+def _present(schema_id: str, digest: str, *, rows: int = 1, size: int = 1) -> dict[str, object]:
+    return {
+        "state": "present",
+        "schema_id": schema_id,
+        "row_count": rows,
+        "artifact": {
+            "sha256": "sha256:" + digest * 64,
+            "size_bytes": size,
+            "media_type": "application/x-parquet",
+        },
+        "reason_code": None,
+    }
+
+
+def _c1_pack() -> dict[str, Any]:
+    pack = research_pack(classification="C1", generated_at="2026-08-03T00:00:00Z")
+    for item in pack["temporal_availability"].values():
+        item["window"] = {"start": "2024-08-05T00:00:00Z", "end": "2026-08-03T00:00:00Z"}
+    return pack
+
+
+def _set_window(name: str, boundary: str, value: str) -> Callable[[dict[str, Any]], None]:
+    def change(pack: dict[str, Any]) -> None:
+        pack["temporal_availability"][name]["window"][boundary] = value
+
+    return change
+
+
+def _set_relations(**relations: dict[str, object]) -> Callable[[dict[str, Any]], None]:
+    return lambda pack: pack["relations"].update(relations)
+
+
+WEEK_ROWS = _present("developer-lens.repository-week.v1", "b")
+
+
+# The product runs the same cases in shared/researchPack.test.ts; change both together.
+@pytest.mark.parametrize(
+    ("message", "change"),
+    [
+        (
+            "may not end after generated_at",
+            _set_window("feature", "end", "2026-08-10T00:00:00Z"),
+        ),
+        ("UTC Monday starts", _set_window("event", "start", "2024-08-06T00:00:00Z")),
+        ("36 UTC calendar months", _set_window("collection", "start", "2023-07-31T00:00:00Z")),
+        ("nonempty present coverage", _set_relations(repository_week=WEEK_ROWS)),
+        (
+            "nonempty present coverage",
+            _set_relations(
+                repository_week=WEEK_ROWS,
+                coverage=_present("developer-lens.coverage.v1", "c", rows=0),
+            ),
+        ),
+        (
+            "must not be empty",
+            _set_relations(coverage=_present("developer-lens.coverage.v1", "c", size=0)),
+        ),
+    ],
+)
+def test_research_pack_rejects_what_the_producer_rejects(
+    message: str, change: Callable[[dict[str, Any]], None]
+) -> None:
+    pack = _c1_pack()
+    ResearchPack.model_validate_json(json.dumps(pack))
+    change(pack)
+    with pytest.raises(ValidationError, match=message):
+        ResearchPack.model_validate_json(json.dumps(pack))
+
+
+def test_research_pack_lets_an_invented_c0_timeline_run_past_its_date() -> None:
+    # The frozen WB-C1 benchmark does this: its series run beyond the logical run date.
+    pack = research_pack()
+    pack["temporal_availability"]["event"]["window"]["end"] = "2030-01-07T00:00:00Z"
+    ResearchPack.model_validate_json(json.dumps(pack))

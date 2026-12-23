@@ -17,7 +17,9 @@ backslash equivalents, including surrounding whitespace. Rejections do not echo 
 ResearchPack has exactly seven relation slots: `coverage`, `repository_week`, `pr_episode`,
 `ci_attempt`, `release_episode`, `collection_probe`, and `system_event`. A present relation names a
 closed schema ID, observed row count, and content-addressed Parquet object. Every other state has a
-controlled reason and no count or artifact. The bootstrap validator accepts C0 only. Parquet
+controlled reason and no count or artifact. A present relation's file may not be empty, and rows in
+any relation need a `coverage` relation with rows. C1 windows use ISO week boundaries, start at most
+36 months before `generated_at` and end by it. The bootstrap validator accepts C0 only. Parquet
 validation checks each versioned relation's exact column order and compatible Arrow types:
 `string` or `large_string` for identifiers/codes and canonical UTC instants (including week/window
 boundaries), `int64` for counts, and `float64` for metric values. Values must be finite and counts

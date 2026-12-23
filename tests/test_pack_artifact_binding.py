@@ -12,7 +12,7 @@ from developer_lens_lab.artifacts import ArtifactStore
 from developer_lens_lab.contracts import ResearchPack
 from developer_lens_lab.validation import ManifestError, validate_pack_artifacts
 
-from .factories import research_pack
+from .factories import research_pack, stored_coverage
 
 SCOPE = "pack_demo"
 
@@ -159,7 +159,7 @@ def test_relation_arrow_schema(
         sink = pa.BufferOutputStream()
         pq.write_table(table, sink)
         reference = store.put_bytes(SCOPE, sink.getvalue().to_pybytes(), "application/x-parquet")
-        raw = research_pack()
+        raw = research_pack(coverage=stored_coverage(store, SCOPE))
         raw["relations"][relation] = {
             "state": "present",
             "schema_id": RELATION_SCHEMA_IDS[relation],
