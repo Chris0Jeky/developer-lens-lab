@@ -259,7 +259,10 @@
                 "type": "string"
               },
               "label": {
-                "const": "Candidate confound guard is measured",
+                "enum": [
+                  "Candidate confound false-alert rate does not exceed the baseline",
+                  "Candidate confound guard is measured"
+                ],
                 "type": "string"
               },
               "passed": {
