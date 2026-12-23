@@ -18,8 +18,10 @@ an invented timeline past its logical run date, and Method Trial v1 is frozen.
 Not changed: the vendored producer schema and fixture, `consumer.schema.json`, `wbc1/` and
 `release-assets`. `dllab pack validate` still accepts C0 packs only.
 
-The Lab does not yet refuse every name the product refuses. It accepts the feature IDs
-`DL.REPO.HEALTH.SCORE.v1` and `DL.developerOutput.v1`, and the unit code `developer`.
+Since the second change on the same day, the Lab also refuses every feature ID and unit code the product
+refuses, for example `DL.REPO.HEALTH.SCORE.v1`, `DL.developerOutput.v1` and the unit code `developer`.
+The list is in `contracts/refused_names.py`, and a test compares it with the pattern in the vendored
+product schema. The Lab's own `consumer.schema.json` still carries the shorter list.
 
 Also still open in issue 182: the `feature_id` version suffix, matching `value_kind` to `unit_code`,
 limiting `observed` to raw facts, closed reason codes, and uppercase name variants. Reverting this

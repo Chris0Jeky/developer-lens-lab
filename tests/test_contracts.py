@@ -12,6 +12,7 @@ from pydantic import ValidationError
 
 from developer_lens_lab.contracts import EvaluationBundle, ResearchPack
 from developer_lens_lab.contracts.common import UTC_PATTERN
+from developer_lens_lab.contracts.refused_names import FEATURE_CODE_PATTERN
 from developer_lens_lab.contracts.research_pack import FEATURE_ID_PATTERN
 
 from .factories import evaluation_bundle, research_pack
@@ -130,6 +131,37 @@ def test_research_pack_rejects_plural_person_performance_terms() -> None:
         parsed_allowed = ResearchPack.model_validate_json(json.dumps(allowed))
         assert parsed_allowed.feature_registry[0].feature_id == feature_id
         assert re.fullmatch(FEATURE_ID_PATTERN, feature_id) is not None
+
+
+def test_research_pack_refuses_every_name_the_product_refuses() -> None:
+    schema = json.loads(
+        Path("vendor/developer-lens/research-pack/v1/schema.json").read_text(encoding="utf-8")
+    )
+    feature = schema["properties"]["feature_registry"]["items"]["properties"]
+    assert feature["feature_id"]["pattern"] == FEATURE_CODE_PATTERN
+    assert feature["unit_code"]["pattern"] == FEATURE_CODE_PATTERN
+
+    for field, refused, accepted in (
+        (
+            "feature_id",
+            ("DL.REPO.HEALTH.SCORE.v1", "DL.developerOutput.v1", "DL.REPO.HEALTHSCORE.v1"),
+            ("DL.WEEK.CHANGE_COUNT.v1", "DL.WEEK.AUTHORIZATION_STATE.v1", "DL.WEEK.ENGINEERING.v1"),
+        ),
+        (
+            "unit_code",
+            ("developer", "developers", "authorId", "score", "productivity"),
+            ("count", "hours", "synthetic_index", "authorization"),
+        ),
+    ):
+        for name in refused:
+            pack = research_pack()
+            pack["feature_registry"][0][field] = name
+            with pytest.raises(ValidationError, match="person-scoring"):
+                ResearchPack.model_validate_json(json.dumps(pack))
+        for name in accepted:
+            pack = research_pack()
+            pack["feature_registry"][0][field] = name
+            ResearchPack.model_validate_json(json.dumps(pack))
 
 
 def test_consumer_schema_rejects_person_productivity_feature_standalone() -> None:

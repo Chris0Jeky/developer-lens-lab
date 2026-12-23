@@ -18,6 +18,7 @@ from .common import (
     StrictModel,
     TemporalAvailability,
 )
+from .refused_names import is_system_name
 
 RelationName = Literal[
     "coverage",
@@ -233,8 +234,16 @@ class FeatureDefinition(StrictModel):
     @field_validator("feature_id")
     @classmethod
     def feature_is_system_shaped(cls, value: str) -> str:
-        if PROHIBITED_FEATURE_RE.search(value):
+        # The published consumer schema keeps the shorter list; the product's own list decides here.
+        if PROHIBITED_FEATURE_RE.search(value) or not is_system_name(value):
             raise ValueError("person-scoring and productivity feature identifiers are prohibited")
+        return value
+
+    @field_validator("unit_code")
+    @classmethod
+    def unit_is_system_shaped(cls, value: str) -> str:
+        if not is_system_name(value):
+            raise ValueError("person-scoring and productivity unit codes are prohibited")
         return value
 
     @model_validator(mode="after")
