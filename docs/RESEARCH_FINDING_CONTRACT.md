@@ -7,9 +7,13 @@ alone does not execute an export command or publish a finding.
 ## Authority and source pin
 
 The schema and canonical WB-C1 fixture are byte-for-byte copies from Product commit
-`d8961cdbe794edb40d2ca221a267fe2728ade5d6`, under
+`9290b38595d6123d6a3781d552b54d25625e2ae6`, under
 `research-contracts/research-finding/v1/`. Their provenance and SHA-256 digests are checked on
 load. The Product remains the owner of schema vocabulary, presentation and promotion decisions.
+
+The `confound_guard` gate reads "Candidate confound false-alert rate does not exceed the baseline".
+Findings exported before developer-lens #371 say "Candidate confound guard is measured"; the schema
+still accepts them. The exporter writes only the new text. The frozen Method Trial v1 keeps the old one.
 
 This Lab producer accepts invented **C0** evidence only, even though the transport schema can
 represent C1. It does not authorize new data, another benchmark, a holdout replay, or a release.
@@ -27,7 +31,7 @@ refused. `stable_bytes` emits the Product fixture's sorted two-space file repres
 
 `finding_bundle_hash` removes only `provenance.bundle_hash` before hashing the canonical body.
 The fixture's body hash is
-`sha256:070bf161dbd7fa5bcb858d484024de69f315550ce8692776b241899d54c4cf35`.
+`sha256:150d4224a296386d91d6a33c3f45d3e3423b2e5c14a5bc971ea29c728d714ee3`.
 Its complete file digest is different. Neither format changes existing EvaluationBundle artifact
 hashes, which keep their historical serialization for reproducibility.
 

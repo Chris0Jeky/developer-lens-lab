@@ -32,11 +32,29 @@ def signed(value: dict[str, Any]) -> dict[str, Any]:
 def test_exact_producer_fixture_conformance() -> None:
     value = fixture()
     assert finding_bundle_hash(value) == (
-        "sha256:070bf161dbd7fa5bcb858d484024de69f315550ce8692776b241899d54c4cf35"
+        "sha256:150d4224a296386d91d6a33c3f45d3e3423b2e5c14a5bc971ea29c728d714ee3"
     )
     assert validate_research_finding(value, root=ROOT) == value
     assert stable_bytes(value) == (VENDOR / "wbc1.fixture.json").read_bytes()
     assert load_finding_contract(ROOT)["schema"]["additionalProperties"] is False
+
+
+def test_confound_gate_states_its_comparison_and_the_earlier_text_still_reads() -> None:
+    value = fixture()
+    assert derive_gates(value)[6] == {
+        "code": "confound_guard",
+        "label": "Candidate confound false-alert rate does not exceed the baseline",
+        "passed": True,
+    }
+    value["gates"][6]["label"] = "Candidate confound guard is measured"
+    # The body hash Product published before developer-lens #371.
+    assert signed(value)["provenance"]["bundle_hash"] == (
+        "sha256:070bf161dbd7fa5bcb858d484024de69f315550ce8692776b241899d54c4cf35"
+    )
+    assert validate_research_finding(value, root=ROOT) == value
+    value["gates"][6]["label"] = "Candidate confound guard"
+    with pytest.raises(FindingError):
+        validate_research_finding(signed(value), root=ROOT)
 
 
 @pytest.mark.parametrize(

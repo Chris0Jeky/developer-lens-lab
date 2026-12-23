@@ -44,7 +44,7 @@ written bytes, and verify refusal before replacement. Full proof belongs in the 
 
 ## Paired runtime proof for the canonical C0 fixture
 
-The pinned Product commit is `d8961cdbe794edb40d2ca221a267fe2728ade5d6`.
+The Product commit pinned until 2026-12-23 was `d8961cdbe794edb40d2ca221a267fe2728ade5d6`.
 Its [successful hosted run 37083651542](https://github.com/Chris0Jeky/developer-lens/actions/runs/37083651542/job/111089338799)
 checked out that exact commit and ran `npm run check`, including `check:research-finding`.
 The runtime fixture suite passed nine tests; derived-gate, hardening, and model-promotion suites
@@ -53,10 +53,16 @@ three skips.
 
 The [runtime test at the pin](https://github.com/Chris0Jeky/developer-lens/blob/d8961cdbe794edb40d2ca221a267fe2728ade5d6/shared/researchFinding.test.ts)
 reads the published fixture and calls `ResearchFindingSchema.parse`, then verifies round-trip
-equality, its body hash, and semantic/privacy refusals. Product and Lab share the exact schema
+equality, its body hash, and semantic/privacy refusals. At that pin Product and Lab shared the exact schema
 Git blob `21f243c1d9f6fd73a42771100e645ca2de34fd58` and fixture Git blob
 `2e159c7fc1610271a9f7d491de2c47a9d52f992f`. Lab conformance/export tests require those canonical
 fixture bytes, including their recorded timestamp and provenance.
+
+On 2026-12-23 the pin moved to Product commit
+`9290b38595d6123d6a3781d552b54d25625e2ae6` for the `confound_guard` text
+(developer-lens #371). The schema Git blob is now `04cae08d1a0677ef460120c71e33ca0ee315452b` and the
+fixture Git blob `d9b5d879b6c96a419f59dff0880974692e1da4a3`. The run above proved the earlier pin.
+Product's test at the new pin parses both texts, and the Lab's conformance test does the same.
 
 This establishes paired runtime validation for the canonical invented rejection fixture.
 It does not establish support for every possible finding or for the future non-reject adapter.

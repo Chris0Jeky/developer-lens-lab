@@ -16,11 +16,11 @@ from jsonschema.exceptions import ValidationError
 from developer_lens_lab.finding_canonical import canonical_bytes, check_json_budget
 
 FINDING_VENDOR_ROOT = Path("vendor/developer-lens/research-finding/v1")
-FINDING_CONTRACT_COMMIT = "d8961cdbe794edb40d2ca221a267fe2728ade5d6"
+FINDING_CONTRACT_COMMIT = "9290b38595d6123d6a3781d552b54d25625e2ae6"
 FINDING_PUBLIC_URL = "https://chris0jeky.github.io/developer-lens/?view=method-trial"
 _PINNED_FILES = (
-    ("schema.json", "7339ee2e85d5337f0fa1977396569aa866c4a7dc94cbdf324af05ec26f9b14ef", 29342),
-    ("wbc1.fixture.json", "64f759894e92c72931bcdc19b726dfd0264aa1ddf2da3e9b328f2f266e47b84d", 4566),
+    ("schema.json", "71fa9609dea350069c015fec6f50fc54cfeb6d501fe59f3dd8bcfe76efafc305", 29465),
+    ("wbc1.fixture.json", "4d01b93b9810c51d496e5ba8da4fc3eeb112bf6d6b8790fdb59db22248b132a6", 4594),
 )
 _GATES = (
     ("baseline_selection", "Baseline selection is viable"),
@@ -29,7 +29,7 @@ _GATES = (
     ("delay_budget", "Candidate meets delay budget"),
     ("false_alert_improvement", "Candidate false alerts are lower than baseline"),
     ("not_worse_detection", "Candidate detection is not worse"),
-    ("confound_guard", "Candidate confound guard is measured"),
+    ("confound_guard", "Candidate confound false-alert rate does not exceed the baseline"),
 )
 _DENIED_TOKEN = re.compile(
     r"@[^\s@]|(?:[A-Za-z]:\\|/|\\)[^\s\"']+|\b[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\b"

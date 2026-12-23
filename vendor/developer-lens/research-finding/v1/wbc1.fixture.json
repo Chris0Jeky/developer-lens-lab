@@ -43,7 +43,7 @@
     },
     {
       "code": "confound_guard",
-      "label": "Candidate confound guard is measured",
+      "label": "Candidate confound false-alert rate does not exceed the baseline",
       "passed": true
     }
   ],
@@ -135,7 +135,7 @@
     }
   ],
   "provenance": {
-    "bundle_hash": "sha256:070bf161dbd7fa5bcb858d484024de69f315550ce8692776b241899d54c4cf35",
+    "bundle_hash": "sha256:150d4224a296386d91d6a33c3f45d3e3423b2e5c14a5bc971ea29c728d714ee3",
     "producer": "developer-lens-lab",
     "public_url": "https://chris0jeky.github.io/developer-lens/?view=method-trial",
     "source_lab_commit": "0ef193070a9b80b81cef5a1710a1d65e0b271c15",
