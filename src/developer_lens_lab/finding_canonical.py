@@ -7,8 +7,6 @@ import math
 from decimal import Decimal
 from typing import cast
 
-import orjson
-
 
 def check_json_budget(value: object) -> None:
     """Bound traversal and total text before copying, schema errors, or rendering."""
@@ -54,9 +52,9 @@ def _number(value: int | float) -> str:
         raise ValueError("canonical JSON requires finite numbers")
     if value == 0.0:
         return "0"
-    # orjson supplies shortest-round-trip digits. ECMAScript uses fixed notation
+    # repr supplies shortest-round-trip digits. ECMAScript uses fixed notation
     # from 1e-6 through values below 1e21; its exponent has no leading zeroes.
-    parts = Decimal(orjson.dumps(value).decode("ascii")).as_tuple()
+    parts = Decimal(repr(value)).as_tuple()
     digits = "".join(str(digit) for digit in parts.digits).rstrip("0")
     position = len(parts.digits) + int(parts.exponent)
     sign = "-" if parts.sign else ""
