@@ -156,7 +156,7 @@ From [`pyproject.toml`](pyproject.toml) and the imports in `src/developer_lens_l
 | CLI | Typer |
 | Contracts | Pydantic v2, jsonschema Draft 2020-12 |
 | Series and methods | NumPy, SciPy, [ruptures](https://centre-borelli.github.io/ruptures-docs/) PELT |
-| Artifacts | PyArrow Parquet, orjson for finding canonicalisation |
+| Artifacts | PyArrow Parquet, RFC 8785 JSON for findings |
 | Authority docs | PyYAML |
 | Proof | pytest, ruff, pyright (strict), Hypothesis, MkDocs Material |
 
