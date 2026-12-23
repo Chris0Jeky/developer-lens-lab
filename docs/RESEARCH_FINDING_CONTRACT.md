@@ -1,8 +1,8 @@
 # Research finding transport
 
 The Lab can validate the Product-owned `ResearchFindingProjection.v1` contract as a pure,
-offline boundary. The stored-run adapter and CLI are the next delivery slice; this foundation
-alone does not execute an export command or publish a finding.
+offline boundary. `dllab export finding` writes one from a stored run; see
+[the evidence](RESEARCH_FINDING_EVIDENCE.md).
 
 ## Authority and source pin
 
@@ -61,4 +61,4 @@ fields do not become a route around these constraints.
 The foundation has golden ECMAScript number vectors, UTF-16 key ordering and escape tests,
 exact pinned-fixture bytes and hash conformance, and structural, semantic, privacy and provenance
 mutation tests. These tests need no research dataset or analysis runner. Stored artifact linkage,
-atomic publication and CLI tests belong to the following adapter slice.
+atomic publication and the CLI have their own tests.

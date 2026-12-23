@@ -61,8 +61,10 @@ fixture bytes, including their recorded timestamp and provenance.
 On 2026-12-23 the pin moved to Product commit
 `9290b38595d6123d6a3781d552b54d25625e2ae6` for the `confound_guard` text
 (developer-lens #371). The schema Git blob is now `04cae08d1a0677ef460120c71e33ca0ee315452b` and the
-fixture Git blob `d9b5d879b6c96a419f59dff0880974692e1da4a3`. The run above proved the earlier pin.
-Product's test at the new pin parses both texts, and the Lab's conformance test does the same.
+fixture Git blob `d9b5d879b6c96a419f59dff0880974692e1da4a3`. Its
+[successful hosted run 51318516199](https://github.com/Chris0Jeky/developer-lens/actions/runs/51318516199)
+checked out that commit and ran `npm run check`. Product's test there parses both texts, and the Lab's
+conformance test does the same.
 
 This establishes paired runtime validation for the canonical invented rejection fixture.
 It does not establish support for every possible finding or for the future non-reject adapter.
