@@ -19,6 +19,8 @@ Not changed: the vendored producer schema and fixture, `consumer.schema.json`, `
 `release-assets`. `dllab pack validate` still accepts C0 packs only.
 
 The Lab does not yet refuse every name the product refuses. It accepts the feature IDs
-`DL.REPO.HEALTH.SCORE.v1` and `DL.developerOutput.v1`, and the unit code `developer`. Also still open in issue 182: the `feature_id` version suffix, matching `value_kind` to
-`unit_code`, limiting `observed` to raw facts, closed reason codes, and uppercase name variants.
-Reverting this change makes the Lab accept those packs again.
+`DL.REPO.HEALTH.SCORE.v1` and `DL.developerOutput.v1`, and the unit code `developer`.
+
+Also still open in issue 182: the `feature_id` version suffix, matching `value_kind` to `unit_code`,
+limiting `observed` to raw facts, closed reason codes, and uppercase name variants. Reverting this
+change makes the Lab accept the five kinds of pack above again.
