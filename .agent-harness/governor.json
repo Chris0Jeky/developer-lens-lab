@@ -72,8 +72,8 @@
       "models": ["capable non-flagship orchestrators"]
     },
     "codex_delegation": {
-      "luna": {
-        "model": "gpt-5.6-luna",
+      "small_tier_pool": {
+        "model": "estate-small-tier-pool",
         "risk_classes": ["L1", "L2"],
         "scope": "paved, directly verifiable child work"
       },

@@ -57,6 +57,9 @@ tests, and checks. Terra/Sol children are reserved for genuinely judgment-heavy 
 review, or for implementing an already-approved L3 design. Authority, methodology, cross-repo
 contracts, and final decisions remain coordinator-owned.
 
+GPT-5.6 Luna is retired (owner decision 2026-12-18): the estate's small-tier pool takes the L1/L2
+child work above. See `AGENTS.md` "Codex routing".
+
 Haiku 5.5 (`claude-haiku-5-5`) may take quick mechanical work and searches, one per independent job;
 Haiku 4.5 and older are never routed lab work. Pins live in `.claude/agents/` and change
 only after the runtime demonstrably accepts the identifier — never commit an invented model ID; if a target identifier

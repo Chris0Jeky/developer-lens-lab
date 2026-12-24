@@ -13,15 +13,17 @@ artifact-store, or handoff work.
 
 Use `tools/cards.py` as the task source and choose the first dependency-safe active card. Use one
 writer per checkout; parallel writers need separate coordinator-owned worktrees and disjoint
-paths. Native `gpt-5.6-luna` subagents are generally available without defining custom agents.
-Once Sol/Terra delegates, make native Luna the default for paved, directly verifiable L1/L2 child
+paths. GPT-5.6 Luna is retired (owner decision 2026-12-18); the estate's small-tier pool takes its
+place here and wherever a prompt says "Sol/Terra/Luna routing". The Codex runtime note in the
+estate's `docs/laws/routing.md` names the members and their order; do not copy it.
+Once Sol/Terra delegates, make the pool the default for paved, directly verifiable L1/L2 child
 work, including focused implementation, tests, checks, formatting, and mechanical triage under an
 already-approved recipe, not L3 design. Keep Terra/Sol children for genuinely judgment-heavy
 investigation or review, or for implementing an already-approved L3 design. Authority, methodology,
 cross-repo contracts, and final decisions remain coordinator-owned. Risk classes, routing, and protocols
 live in `.agent-harness/governor.json` and `docs/agent-system/`; non-flagship orchestrators use the
 Research Governor Lite prompt in `docs/agent-system/PROMPT_LIBRARY.md`. Do not create a custom
-agent or launch nested Codex merely to select Luna; preserve the declared authority and merge
+agent or launch nested Codex merely to select a model; preserve the declared authority and merge
 rules.
 
 ## Prompts and friction (full rule in `CLAUDE.md`)

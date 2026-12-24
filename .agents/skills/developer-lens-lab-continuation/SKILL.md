@@ -22,13 +22,13 @@ writer per checkout; parallel writers need separate coordinator-owned worktrees 
 
 ## Codex routing
 
-Native `gpt-5.6-luna` subagents are generally available without defining custom agents. Once
-Sol/Terra delegates, use native Luna by default for paved, directly verifiable L1/L2 child work,
-including focused implementation, tests, checks, formatting, and mechanical triage under an
+The estate's small-tier pool replaced GPT-5.6 Luna, retired 2026-12-18 (see `AGENTS.md` "Codex
+routing"). Once Sol/Terra delegates, use the pool by default for paved, directly verifiable L1/L2
+child work, including focused implementation, tests, checks, formatting, and mechanical triage under an
 already-approved recipe, not L3 design. Keep Terra/Sol children for genuinely judgment-heavy
 investigation or review, or for implementing an already-approved L3 design. Authority, methodology,
 cross-repo contracts, and final decisions remain coordinator-owned. Do not create a custom agent
-or launch nested Codex merely to select Luna. Preserve one-writer ownership, the declared
+or launch nested Codex merely to select a model. Preserve one-writer ownership, the declared
 authority, and the repository's review and merge gates.
 
 <!-- shared:protected-data-defaults start -->
