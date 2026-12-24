@@ -90,6 +90,12 @@ Terra/Sol children are for genuinely judgment-heavy investigation or review, or 
 an already-approved L3 design. Authority, methodology, cross-repo contracts, and final decisions
 remain coordinator-owned.
 
+## GPT-5.6 Luna retired as an agent route (2026-12-18)
+
+Owner decision 2026-12-18: where the Agents row or the 2026-08-16 clarification above gives Luna
+paved L1/L2 child work, the estate's small-tier pool takes it; members and order live in the estate
+routing docs. Roles and coordinator-owned decisions are unchanged.
+
 ## Haiku 5.5 allowed (2026-12-19)
 
 Owner decision 2026-12-19, in the owner's words: "likely outdated: Haiku 5.5 is good. remove the
