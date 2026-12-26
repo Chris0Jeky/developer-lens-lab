@@ -1,0 +1,22 @@
+{
+  "product_main": "f576bebfc70ddd7df9ea73fdef0f757f7148eac5",
+  "lab_main": "a9250fcc889af3df4552c702a940b8d41492cc83",
+  "baseline_runtime_matrix_admitted": {
+    "product": 25,
+    "lab": 25
+  },
+  "standalone_schema_matrix_admitted": {
+    "product": 25,
+    "lab_vendor": 25
+  },
+  "advisory_each": {
+    "anchored_match": 2,
+    "unit_kind_mismatch": 8,
+    "unit_not_profiled": 15
+  },
+  "mixed_registry_exact_diagnostic_parity": true,
+  "original_product_fixture": "no diagnostics",
+  "original_lab_vendor_fixture": "no diagnostics",
+  "actual_WB_C1_smoke_manifest": "no diagnostics",
+  "empty_registry": "no diagnostics"
+}
