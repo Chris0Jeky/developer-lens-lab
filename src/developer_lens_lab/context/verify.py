@@ -1007,7 +1007,7 @@ CONTINUOUS_PROMPT_ID = "DL-P03-OVERNIGHT-CONTINUOUS"
 # copy-ready: pasted cold it leaves the agent to guess which canon binds it and which agents exist.
 REQUIRED_CLAUDE_CLAUSE = (
     "CLAUDE.md",
-    "Opus 5 low",
+    "Opus 5.5 low",
     "dll-scout",
     "dll-implementer",
     "dll-reviewer",

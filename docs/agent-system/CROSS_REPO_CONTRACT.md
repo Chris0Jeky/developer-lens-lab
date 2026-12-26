@@ -15,8 +15,8 @@ Owner authority: [OWNER_CONSTITUTION.md](../OWNER_CONSTITUTION.md). Product/lab 
 2. **Responsibility split** — product owns stable contracts, compatibility, release and the default
    runtime; the lab owns experimental pipelines, research questions, generators and datasets, the
    candidate registry, evaluation, reports, reproducibility and public C0 scientific assets.
-3. **Model routing** — the same table: flagship coordinator, Opus 5 low scout, Opus 5 high builder
-   and reviewer, Sonnet 4.6 high mechanic ([WORK_CLASSES.md](WORK_CLASSES.md)). The lab's agents are
+3. **Model routing** — the same table: flagship coordinator, Opus 5.5 low scout, Opus 5.5 high builder
+   and reviewer, Opus 5.5 medium mechanic ([WORK_CLASSES.md](WORK_CLASSES.md)). The lab's agents are
    named `dll-*`; the product's are named `dl-*`.
 4. **Risk classes** — the same L0–L4 classes and the same mandatory-escalation list.
 5. **Queue vocabulary** — the same labels and the same two-layer model: an unlimited GitHub-issue
@@ -52,7 +52,7 @@ sync".
 
 The shared runtime block delegates agent names to each repository's routing clause; it contains
 no `dl-*` prefix. Those clauses live **outside** the shared block so the block can stay
-byte-identical. Every active Lab clause names `dll-scout` with the Opus 5 low route alongside
+byte-identical. Every active Lab clause names `dll-scout` with the Opus 5.5 low route alongside
 `dll-implementer`, `dll-reviewer` and `dll-mechanic`. The verifier requires these names outside
 the shared blocks; the governor pins the scout route to `.claude/agents/dll-scout.md`.
 The [prompt library](PROMPT_LIBRARY.md#shared-blocks) describes this local routing boundary.
