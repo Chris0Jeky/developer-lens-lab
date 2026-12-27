@@ -51,13 +51,15 @@ visibility. Agents prepare exact options and stop.
 
 ### Codex delegation clarification (2026-08-16)
 
-The Claude routes above remain unchanged. Once Sol/Terra delegates, native `gpt-5.6-luna` is
-preferred for paved, directly verifiable L1/L2 child work, including focused implementation,
-tests, and checks. Terra/Sol children are reserved for genuinely judgment-heavy investigation or
-review, or for implementing an already-approved L3 design. Authority, methodology, cross-repo
-contracts, and final decisions remain coordinator-owned.
+The Claude routes above remain unchanged. Once Sol/Terra delegates, the estate's small-tier pool
+(it replaced GPT-5.6 Luna, retired 2026-12-18; see `AGENTS.md` "Codex routing") is preferred for
+paved, directly verifiable L1/L2 child work, including focused implementation, tests, and checks.
+Terra/Sol children are reserved for genuinely judgment-heavy investigation or review, or for
+implementing an already-approved L3 design. Authority, methodology, cross-repo contracts, and final
+decisions remain coordinator-owned.
 
-Haiku 5.5 (`claude-haiku-5-5`) may take quick mechanical work and searches, one per independent job;
+Haiku 5.5 (`claude-haiku-5-5`), as a pool member too, takes quick mechanical work and searches only,
+one per independent job;
 Haiku 4.5 and older are never routed lab work. Pins live in `.claude/agents/` and change
 only after the runtime demonstrably accepts the identifier — never commit an invented model ID; if a target identifier
 is unsupported, keep the working pin and record the target mapping as an issue.
