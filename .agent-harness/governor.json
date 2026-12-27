@@ -73,7 +73,7 @@
     },
     "codex_delegation": {
       "small_tier_pool": {
-        "model": "estate-small-tier-pool",
+        "target": "estate-small-tier-pool",
         "risk_classes": ["L1", "L2"],
         "scope": "paved, directly verifiable child work"
       },

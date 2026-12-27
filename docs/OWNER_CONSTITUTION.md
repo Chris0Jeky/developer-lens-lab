@@ -92,9 +92,9 @@ remain coordinator-owned.
 
 ## GPT-5.6 Luna retired as an agent route (2026-12-18)
 
-Owner decision 2026-12-18: where the Agents row or the 2026-08-16 clarification above gives Luna
-paved L1/L2 child work, the estate's small-tier pool takes it; members and order live in the estate
-routing docs. Roles and coordinator-owned decisions are unchanged.
+Owner decision 2026-12-18: the estate's small-tier pool takes Luna's place, both where the Agents row
+above names it and where the 2026-08-16 clarification gives it paved L1/L2 child work; members and
+order live in the estate routing docs. Other roles and coordinator-owned decisions are unchanged.
 
 ## Haiku 5.5 allowed (2026-12-19)
 
