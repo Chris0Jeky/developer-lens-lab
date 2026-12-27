@@ -58,7 +58,8 @@ Terra/Sol children are reserved for genuinely judgment-heavy investigation or re
 implementing an already-approved L3 design. Authority, methodology, cross-repo contracts, and final
 decisions remain coordinator-owned.
 
-Haiku 5.5 (`claude-haiku-5-5`) may take quick mechanical work and searches, one per independent job;
+Haiku 5.5 (`claude-haiku-5-5`), as a pool member too, takes quick mechanical work and searches only,
+one per independent job;
 Haiku 4.5 and older are never routed lab work. Pins live in `.claude/agents/` and change
 only after the runtime demonstrably accepts the identifier — never commit an invented model ID; if a target identifier
 is unsupported, keep the working pin and record the target mapping as an issue.
