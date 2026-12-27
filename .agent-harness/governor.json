@@ -149,7 +149,7 @@
     "manifest": ".agent-harness/prompt-parity.json",
     "shared_block_ids": ["runtime-bootstrap-v1", "friction-tasking-v1"],
     "continuous_prompt_id": "DL-P03-OVERNIGHT-CONTINUOUS",
-    "dual_runtime_rule": "Every active prompt routes Claude to CLAUDE.md plus Opus 5 low scouts, dll-implementer, dll-reviewer and dll-mechanic, and Codex to AGENTS.md then the shared CLAUDE.md canon plus developer-lens-lab-continuation and Sol/Terra/Luna routing.",
+    "dual_runtime_rule": "Every active prompt routes Claude to CLAUDE.md plus Opus 5.5 low scouts, dll-implementer, dll-reviewer and dll-mechanic, and Codex to AGENTS.md then the shared CLAUDE.md canon plus developer-lens-lab-continuation and Sol/Terra/Luna routing.",
     "human_ref_rule": "Active prompt bodies cite human actions as <owner>/<repo>::HUMAN_TODO.md::q-N; a bare q-N is rejected because product q-8 and lab q-8 are different gates.",
     "checks": [
       "manifest schema, types, and the lab repository entry resolve",

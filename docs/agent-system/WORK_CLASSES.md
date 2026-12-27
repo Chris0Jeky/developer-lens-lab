@@ -14,7 +14,7 @@ capable model, no writes, no gate.
 
 Card/index regeneration, state/ledger sync after a verified merge, issue labels and metadata,
 link repair, dependency inventory, post-merge sweeps, release metadata, C0 artefact catalogue
-updates. Opus 5 low, the mechanic, or Governor Lite. Proof: the narrowest check that exercises
+updates. Opus 5.5 low, the mechanic, or Governor Lite. Proof: the narrowest check that exercises
 the change.
 
 ### L2 — Bounded implementation

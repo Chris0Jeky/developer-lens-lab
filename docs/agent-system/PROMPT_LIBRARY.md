@@ -25,7 +25,7 @@ Angle-bracket placeholders (`<like this>`) are filled in by whoever pastes the p
 - Every active body contains exactly one copy of each shared block below. The blocks are pinned by
   SHA-256 in the parity manifest, so editing one in a single prompt fails the verifier.
 - Every active body carries the lab runtime-routing clause: Claude reads `CLAUDE.md` and delegates
-  to `dll-scout` (Opus 5 low), `dll-implementer`, `dll-reviewer` and `dll-mechanic`; Codex reads
+  to `dll-scout` (Opus 5.5 low), `dll-implementer`, `dll-reviewer` and `dll-mechanic`; Codex reads
   `AGENTS.md`, then the shared `CLAUDE.md` canon, invokes `developer-lens-lab-continuation`, and
   follows Sol/Terra/Luna routing.
 - Human actions are always written as fully qualified cross-repository refs
@@ -74,7 +74,7 @@ the fix, or record why it stays task debt.
 ```
 
 The shared runtime block calls for each repository's named agent files. Every lab routing clause,
-outside that block, names `dll-scout` (Opus 5 low), `dll-implementer`, `dll-reviewer`, and
+outside that block, names `dll-scout` (Opus 5.5 low), `dll-implementer`, `dll-reviewer`, and
 `dll-mechanic`. The verifier requires all four names in each active local body; the governor's
 `model_routing.scout` selects `.claude/agents/dll-scout.md`. The shared block remains unchanged.
 
@@ -110,7 +110,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -171,7 +171,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -244,7 +244,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -335,7 +335,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -396,7 +396,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -463,7 +463,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -530,7 +530,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -588,7 +588,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -654,7 +654,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -722,7 +722,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -789,7 +789,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -851,7 +851,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -919,7 +919,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
@@ -991,7 +991,7 @@ At the second independent occurrence, choose or propose the cheapest layer that 
 the fix, or record why it stays task debt.
 
 LAB RUNTIME ROUTING
-Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5 low), bounded implementation
+Claude: read CLAUDE.md first; delegate large reads to dll-scout (Opus 5.5 low), bounded implementation
 to dll-implementer, fresh-context adversarial review to dll-reviewer, deterministic sweeps to
 dll-mechanic.
 Codex: read AGENTS.md first, then the shared CLAUDE.md canon; invoke the
